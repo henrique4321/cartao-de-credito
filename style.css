@@ -1,0 +1,191 @@
+/* ======== ESTILOS GERAIS ======== */
+:root {
+  --vermelho-senai: #e30613;
+  --vermelho-escuro: #9a1915;
+  --cinza-claro: #f8f9fa;
+  --cinza-medio: #dee2e6;
+  --texto: #212529;
+  --fundo: #ffffff;
+  --sucesso: #1aa928;
+  --erro: #d62828;
+  --azul-info: #004080;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--cinza-claro);
+  color: var(--texto);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+ 
+
+
+/* ======== CABEÇALHO ======== */
+header {
+  background-color: var(--vermelho-senai);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+#logo {
+  height: 200px;
+}
+
+
+
+/* Relógio */
+#relogio {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: rgba(0,0,0,0.5);
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: #ffdd57;
+  font-weight: 600;
+  font-family: monospace;
+  font-size: 15px;
+}
+
+/* ======== CONTEÚDO PRINCIPAL ======== */
+main {
+  flex: 1;
+  max-width: 700px;
+  width: 90%;
+  margin: 40px auto;
+  background: var(--fundo);
+  padding: 35px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+h3 {
+    color: #000;
+}
+
+h2 {
+  color: var(--vermelho-senai);
+  font-size: 22px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--texto);
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid var(--cinza-medio);
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: #fff;
+  transition: 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: var(--vermelho-senai);
+  outline: none;
+  box-shadow: 0 0 5px rgba(227, 6, 19, 0.3);
+}
+
+/* ======== BOTÕES ======== */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
+  background-color: var(--vermelho-senai);
+  color: #fff;
+}
+
+button:hover:not(:disabled) {
+  background-color: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(200,35,51,0.2);
+}
+
+button:disabled {
+  background-color: #bbb;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ======== RESULTADOS ======== */
+.resultado {
+  background: var(--cinza-claro);
+  border-left: 4px solid var(--vermelho-senai);
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.resultado strong {
+  color: var(--vermelho-escuro);
+}
+
+.resultado.success {
+  border-left-color: var(--sucesso);
+  color: var(--sucesso);
+}
+
+.resultado.error {
+  border-left-color: var(--erro);
+  color: var(--erro);
+}
+
+/* ======== BOTÕES EM GRADE ======== */
+#botoesOperacoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ======== RESPONSIVIDADE ======== */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  #relogio {
+    position: static;
+    margin-top: 10px;
+  }
+
+  main {
+    padding: 25px;
+  }
+
+  #botoesOperacoes {
+    grid-template-columns: 1fr;
+  }
+}
